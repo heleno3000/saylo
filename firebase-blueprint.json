@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "DiaryEntry": {
+      "title": "DiaryEntry",
+      "description": "Entrada diária escrita em inglês pelo utilizador, com versão corrigida e explicações em português europeu.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID do utilizador autenticado.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "date": {
+          "type": "string",
+          "description": "Data da entrada do diário no formato YYYY-MM-DD.",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "level": {
+          "type": "string",
+          "description": "Nível CEFR selecionado no momento da correção.",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+        },
+        "originalText": {
+          "type": "string",
+          "description": "Texto original escrito pelo utilizador em inglês.",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "correctedText": {
+          "type": "string",
+          "description": "Versão corrigida e natural em inglês.",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "feedbackPt": {
+          "type": "string",
+          "description": "Resumo de feedback em português europeu.",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Lista limitada (máx. 15) de correções e explicações específicas em português europeu."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora de criação no servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora da última atualização no servidor."
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "level",
+        "originalText",
+        "correctedText",
+        "feedbackPt",
+        "highlights",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoubtEntry": {
+      "title": "DoubtEntry",
+      "description": "Dúvida colocada pelo utilizador sobre inglês e respetiva resposta em português europeu.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID do utilizador autenticado.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "level": {
+          "type": "string",
+          "description": "Nível CEFR selecionado no momento da pergunta.",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+        },
+        "question": {
+          "type": "string",
+          "description": "Dúvida escrita pelo utilizador.",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "answerPt": {
+          "type": "string",
+          "description": "Explicação detalhada em português europeu.",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "examples": {
+          "type": "array",
+          "description": "Lista limitada (máx. 6) de exemplos práticos em inglês com tradução."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora de criação no servidor."
+        }
+      },
+      "required": [
+        "ownerId",
+        "level",
+        "question",
+        "answerPt",
+        "examples",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/diaryEntries/{entryDate}": {
+      "schema": { "$ref": "#/entities/DiaryEntry" },
+      "description": "Entradas de diário guardadas por data para cada utilizador."
+    },
+    "/users/{userId}/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/DoubtEntry" },
+      "description": "Histórico de dúvidas de inglês colocadas por cada utilizador."
+    }
+  }
+}

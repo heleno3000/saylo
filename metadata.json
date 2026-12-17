@@ -1,0 +1,6 @@
+{
+  "name": "Inglês Prático",
+  "description": "Aplicação para praticar leitura em voz alta e verbos em inglês, com interface em português europeu.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
